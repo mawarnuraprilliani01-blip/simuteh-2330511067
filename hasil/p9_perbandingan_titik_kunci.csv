@@ -1,0 +1,9 @@
+Citra,Kondisi,Metode,Jumlah titik kunci,Nampan (%),Daun sehat (%),Sekitar bercak (%),Waktu (ms)
+teh_001.png,Sebelum praproses,ORB,67,51.0,49.0,0.0,35.9364439999581
+teh_001.png,Sebelum praproses,SIFT,188,47.0,53.0,0.0,415.99938399997427
+teh_001.png,Sesudah praproses,ORB,28,36.0,64.0,0.0,34.9367930000426
+teh_001.png,Sesudah praproses,SIFT,54,37.0,63.0,0.0,288.60925200001475
+teh_041.png,Sebelum praproses,ORB,470,5.0,7.000000000000001,87.0,15.84134899997025
+teh_041.png,Sebelum praproses,SIFT,298,31.0,33.0,36.0,209.64965399991797
+teh_041.png,Sesudah praproses,ORB,377,2.0,6.0,92.0,22.278523000068162
+teh_041.png,Sesudah praproses,SIFT,122,22.0,28.999999999999996,49.0,212.79008700003033
