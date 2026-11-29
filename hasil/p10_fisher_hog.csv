@@ -1,0 +1,3 @@
+Kondisi,Jumlah citra,Dimensi HOG,Rerata Fisher,Fisher maksimum
+Tanpa normalisasi,60,3780,0.04416206489677669,0.28713651109584865
+Dengan normalisasi,60,3780,0.04203270827656737,0.4306240145630829
