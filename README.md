@@ -1,186 +1,154 @@
-# SIMUTEH-2330511067: Praproses, Deteksi Tepi, dan Analisis Bercak Citra Daun Teh (P1-P6)
+# SIMUTEH-2330511067: Sistem Pemeriksaan Mutu Daun Teh Berbasis Computer Vision
 
-Sistem Pemeriksaan Mutu Daun Teh berbasis citra untuk kelompok tani teh rakyat
-di Kabupaten Sukabumi. Repository ini berisi tahap akuisisi, praproses,
-deteksi tepi, dan analisis bercak (Computer Vision, Teknik Informatika UMMI,
-TA 2026/2027).
+## Identitas Mahasiswa
 
-- Nama: Mawar Nur April Liani
-- NIM: 2330511067
-- Kelas: B
-- SEED dataset: **1067** (4 digit terakhir NIM)
-- Repository: https://github.com/mawarnuraprilliani01-blip/simuteh-2330511067
+- **Nama:** Mawar Nur April Liani
+- **NIM:** 2330511067
+- **Kelas:** TI-7B
+- **Program Studi:** Teknik Informatika
+- **Universitas:** Universitas Muhammadiyah Sukabumi
+- **Mata Kuliah:** Computer Vision
+- **Tahun Akademik:** 2026/2027
+- **SEED Dataset:** 1067
 
-## Status versi
-| Tag | Isi | Pertemuan |
-|---|---|---|
-| `v0.1-praproses` | akuisisi dan praproses | P1-P4 |
-| `v0.2-tepi` | gradien, operator tepi, Canny | P5 |
-| `v0.3-morfologi` | morfologi, komponen terhubung, modul `bercak.py` | P6 |
+## Deskripsi Proyek
 
-## Cara menjalankan
-1. Pasang pustaka: `pip install -r requirements.txt`
-2. Bangkitkan dataset dari folder utama repository:
-   `python src/buat_dataset_sintetis.py` (hasil: 60 citra di `data/sintetis/`)
-3. Jalankan notebook di folder `notebook/` berurutan dengan Restart & Run All:
-   B1_lingkungan -> B2_citra_warna -> B3_histogram -> B4_penapisan -> B5_praproses
-   -> P5_tepi -> P6_morfologi
-4. Modul yang dipakai ulang: `src/praproses.py` dan `hasil/param_praproses.json`
-   (praproses), `src/utils_tepi.py` (evaluasi tepi dan mask awal), dan
-   `src/bercak.py` dengan `hasil/param_bercak.json` (analisis bercak).
+SIMUTEH merupakan sistem pemeriksaan mutu daun teh berbasis pengolahan citra digital untuk kelompok tani teh rakyat di Kabupaten Sukabumi. Sistem ini dikembangkan untuk mengidentifikasi kondisi daun teh berdasarkan karakteristik visual dan bercak pada permukaan daun.
 
-## Struktur
-`data/sintetis/` (dibangkitkan skrip) | `notebook/` | `src/` | `hasil/` | `laporan/`
+Pengembangan sistem mencakup akuisisi citra, praproses, deteksi tepi, morfologi, segmentasi, ekstraksi fitur, transformasi geometri, pencocokan citra, klasifikasi menggunakan machine learning, serta deep learning menggunakan CNN dan transfer learning.
 
----
+## Tujuan Proyek
 
-## Bagian 1. Praproses (Evaluasi P1-P4)
+- Menerapkan teknik pengolahan citra digital untuk pemeriksaan mutu daun teh.
+- Meningkatkan kualitas citra melalui tahapan praproses.
+- Mengidentifikasi dan menganalisis bercak pada permukaan daun.
+- Mengekstraksi karakteristik visual citra daun teh.
+- Mengimplementasikan metode klasifikasi untuk membedakan kondisi mutu daun teh.
+- Menerapkan metode computer vision dan deep learning dalam pengembangan SIMUTEH.
 
-### Parameter final praproses
-| Langkah | Nilai |
-|---|---|
-| Ubah ukuran | lebar 640 px |
-| Koreksi gamma | 1,0 (nonaktif) |
-| CLAHE kanal V | clip 1,0; tile 8 |
-| Redam derau | median, kernel 5 |
-| Tajamkan | nonaktif (k = 0) |
+## Dataset
 
-Kanal terpilih untuk pengukuran KB: R (indeks BGR 2).
+Dataset yang digunakan pada tahap awal merupakan dataset sintetis sebanyak 60 citra daun teh dengan tiga kategori:
 
-### Ringkasan hasil
-KB rata-rata kanal R pada 40 citra berbercak (sebelum -> sesudah praproses):
+- Sehat
+- Bercak Ringan
+- Bercak Berat
 
-| Kondisi | KB sebelum | KB sesudah |
-|---|---|---|
-| normal | 8,89 | 12,09 |
-| gelap | 8,87 | 17,25 |
-| terang | 6,02 | 8,92 |
-| kontras_rendah | 3,92 | 7,81 |
-| bayangan | 5,00 | 7,82 |
+Dataset memiliki variasi kondisi pencahayaan berupa normal, gelap, terang, kontras rendah, dan bayangan. Pembangkitan dataset menggunakan SEED 1067 berdasarkan empat digit terakhir NIM.
 
-Uji bercak palsu pada 20 citra sehat: simpangan baku area daun turun di semua
-kondisi (rasio 0,44 sampai 0,65). Titik terang lokal tidak naik kecuali pada
-kondisi normal (3,00 -> 7,25). Pada panel visual, tidak tampak bintik yang
-menyerupai bercak di permukaan daun; tambahan titik pada kondisi normal diduga
-berasal dari urat daun yang menegas.
+## Status Praktikum dan Versi
 
-Parameter awal (clip 2,0; kernel 3) menghasilkan bercak palsu lebih banyak
-(13,00 titik pada bayangan) dan KB kondisi terang turun (6,02 -> 5,86),
-sehingga diganti dengan parameter final di atas.
+| Pertemuan | Materi | Tag | Status |
+|---|---|---|---|
+| P1–P4 | Akuisisi citra dan praproses | v0.1-praproses | Selesai |
+| P5 | Deteksi tepi | v0.2-tepi | Selesai |
+| P6 | Morfologi dan analisis bercak | v0.3-morfologi | Selesai |
+| P7 | Segmentasi citra | v0.4-segmentasi | Selesai |
+| P8 | Ujian Tengah Semester | - | UTS |
+| P9 | Ekstraksi fitur | v0.5-fitur | Selesai |
+| P10 | Transformasi geometri dan pencocokan | v0.6-geometri | Selesai |
+| P11 | Klasifikasi KNN dan SVM | v0.7-klasifikasi | Selesai |
+| P12 | CNN dan transfer learning | v0.8-cnn | Selesai |
 
----
+## Tahapan Pengembangan
 
-## Bagian 2. Deteksi tepi (P5, tag `v0.2-tepi`)
+### 1. Akuisisi dan Praproses Citra (P1–P4)
 
-Notebook: `notebook/P5_tepi.ipynb`. Evaluasi memakai presisi, recall, dan F1
-tepi dengan toleransi jarak 2 piksel terhadap tepi acuan dari mask daun dan
-bercak.
+Tahap praproses dilakukan untuk meningkatkan kualitas citra daun teh dan mempersiapkan citra sebelum memasuki tahap pengolahan selanjutnya.
 
-- Operator yang dibandingkan: Sobel, Prewitt, Laplacian of Gaussian (LoG), dan
-  Canny, pada kanal Gray dan R, citra mentah dan sesudah praproses
-  (`hasil/p5_tabel_tepi.csv`).
-- Operator dan kanal terbaik: [ISI: operator, kanal, dan rerata F1 dari Tabel 6].
-- Parameter Canny terpilih: [ISI: sigma dan ambang dari Tabel 7].
-- Ambang Canny otomatis berbasis median gagal pada citra kontras rendah;
-  diperbaiki dengan `canny_persentil` (ambang dari persentil magnitudo gradien).
-- Keputusan pemakaian tepi di SIMUTEH: [ISI: ringkasan Tabel 8].
+Parameter final praproses:
 
----
-
-## Bagian 3. Morfologi dan analisis bercak (P6, tag `v0.3-morfologi`)
-
-Notebook: `notebook/P6_morfologi.ipynb`. Modul akhir: `src/bercak.py`.
-
-### Alur analisis bercak
-mask daun awal (Otsu pada kanal S) -> bercak awal (median + k x MAD pada kanal R)
--> opening lalu closing -> komponen terhubung (konektivitas 8) -> penyaringan
-luas, kebulatan, dan rasio aspek -> persen bercak dan kelas mutu.
-
-### Parameter final bercak (`hasil/param_bercak.json`)
 | Parameter | Nilai |
 |---|---|
-| kanal | 2 (R) |
-| k | 4,0 |
-| se_bentuk, se_open, se_close | elips, 5, 5 |
-| luas_min | 20 px |
-| bulat_min, rasio_maks | 0,5 dan 1,8 |
-| batas_ringan, batas_berat | 0,1% dan 2,0% |
-| mm_per_px | 0,4375 (jarak 200 mm, lebar kerja 640 px) |
+| Lebar citra | 640 px |
+| Koreksi gamma | 1,0 |
+| CLAHE kanal V | Clip 1,0; tile 8 |
+| Reduksi derau | Median, kernel 5 |
+| Penajaman | Nonaktif |
+| Kanal terpilih | R |
 
-### Hasil penyaringan komponen (rerata galat jumlah bercak per citra)
-| Aturan | Berat | Ringan | Sehat | Daun sehat dengan bercak palsu |
-|---|---|---|---|---|
-| tanpa saring | 2,65 | 2,10 | 3,05 | 11 |
-| luas >= 20 | 1,90 | 1,45 | 2,25 | 10 |
-| luas + kebulatan | 1,50 | 0,95 | 0,90 | 7 |
-| luas + kebulatan + rasio | 1,25 | 0,65 | 0,25 | 4 |
+### 2. Deteksi Tepi (P5)
 
-### Evaluasi modul `bercak.py` pada 60 citra
-- Galat absolut rerata persen bercak: **0,487**
-- Korelasi persen prediksi dan acuan: **0,946**
-- Akurasi kelas: **0,833** (50 dari 60 benar)
+Deteksi tepi dilakukan menggunakan operator Sobel, Prewitt, Laplacian of Gaussian (LoG), dan Canny. Evaluasi dilakukan menggunakan precision, recall, dan F1-score untuk membandingkan hasil deteksi terhadap tepi acuan.
 
-| Acuan \ Prediksi | Bercak Berat | Bercak Ringan | Sehat |
-|---|---|---|---|
-| Bercak Berat | 18 | 1 | 1 |
-| Bercak Ringan | 0 | 13 | 7 |
-| Sehat | 0 | 1 | 19 |
+### 3. Morfologi dan Analisis Bercak (P6)
 
-Akurasi per kondisi cahaya: bayangan 1,00 | terang 0,83 | kontras_rendah 0,83 |
-gelap 0,75 | normal 0,75.
+Operasi morfologi digunakan untuk memperbaiki mask bercak dan mengurangi objek yang tidak relevan. Analisis dilanjutkan dengan komponen terhubung serta penyaringan berdasarkan luas, kebulatan, dan rasio aspek.
 
-Kesalahan terbanyak adalah bercak ringan yang dinilai sehat (7 citra), yaitu
-bercak terlewat, bukan bercak yang mengada-ada.
+Hasil evaluasi modul bercak pada 60 citra:
 
-## Cara memakai `analisis_daun`
-Dari folder utama repository:
-
-```python
-import sys, json
-sys.path.append("src")
-import cv2
-from praproses import praproses
-import bercak
-
-PARAM = json.load(open("hasil/param_praproses.json"))
-img = cv2.imread("data/sintetis/citra/teh_041.png")
-
-hasil = bercak.analisis_daun(praproses(img, PARAM))
-print(hasil["jumlah_bercak"], hasil["persen_bercak"], hasil["kelas"])
-```
-
-`analisis_daun(img_praproses, p=None)` menerima citra BGR yang sudah
-dipraproses dan mengembalikan kamus:
-
-| Kunci | Isi |
+| Metrik | Hasil |
 |---|---|
-| `mask_daun` | mask daun (255 = daun) |
-| `mask_bercak` | mask bercak sesudah dibersihkan dan disaring |
-| `jumlah_bercak` | jumlah bercak yang lolos penyaringan |
-| `persen_bercak` | luas bercak / luas daun x 100 |
-| `kelas` | `Sehat`, `Bercak Ringan`, atau `Bercak Berat` |
-| `bercak` | daftar ukuran tiap bercak (luas px dan mm2, keliling, kebulatan, rasio aspek, pusat) |
+| Galat absolut rerata persen bercak | 0,487 |
+| Korelasi prediksi dan acuan | 0,946 |
+| Akurasi kelas | 83,33% |
+| Prediksi benar | 50 dari 60 citra |
 
-Parameter bawaan ada di `PARAM_BERCAK` pada `src/bercak.py`. Untuk mengganti
-sebagian, kirim kamus kedua, misalnya `bercak.analisis_daun(pra, {"se_open": 3})`.
+### 4. Segmentasi Citra (P7)
 
----
+Segmentasi citra digunakan untuk memisahkan objek daun dan area yang relevan dari bagian citra lainnya, sehingga analisis dapat dilakukan secara lebih terarah.
+
+### 5. Ekstraksi Fitur (P9)
+
+Ekstraksi fitur dilakukan untuk memperoleh karakteristik citra yang dapat digunakan sebagai representasi numerik dalam proses analisis dan klasifikasi mutu daun teh.
+
+### 6. Transformasi Geometri dan Pencocokan (P10)
+
+Transformasi geometri dan pencocokan citra digunakan untuk mempelajari perubahan posisi, orientasi, serta hubungan kesesuaian antarcitra.
+
+### 7. Klasifikasi KNN dan SVM (P11)
+
+Tahap klasifikasi menggunakan algoritma K-Nearest Neighbors (KNN) dan Support Vector Machine (SVM) untuk mengelompokkan citra daun teh berdasarkan fitur yang telah diperoleh.
+
+### 8. CNN dan Transfer Learning (P12)
+
+Tahap akhir pengembangan menerapkan Convolutional Neural Network (CNN) dan transfer learning sebagai pendekatan deep learning dalam klasifikasi citra daun teh.
+
+## Struktur Repository
+
+- `data/` — Dataset citra daun teh.
+- `notebook/` — Notebook praktikum Computer Vision.
+- `src/` — Skrip Python dan modul pengolahan citra.
+- `hasil/` — Hasil pengolahan dan evaluasi.
+- `laporan/` — Dokumentasi laporan praktikum.
+- `requirements.txt` — Daftar pustaka Python.
+- `README.md` — Dokumentasi proyek SIMUTEH.
+
+## Cara Menjalankan Proyek
+
+1. Clone atau unduh repository SIMUTEH.
+2. Instal pustaka yang diperlukan menggunakan perintah `pip install -r requirements.txt`.
+3. Bangkitkan dataset sintetis menggunakan perintah `python src/buat_dataset_sintetis.py` dari folder utama repository.
+4. Buka notebook praktikum menggunakan Google Colab atau Jupyter Notebook.
+5. Pastikan identitas mahasiswa dan SEED 1067 telah sesuai.
+6. Jalankan notebook secara berurutan menggunakan Restart Session and Run All.
+7. Hasil pengolahan dan evaluasi dapat dilihat pada output notebook serta folder hasil.
 
 ## Keterbatasan
-- Sebagian kenaikan KB berasal dari simpangan baku daun yang mengecil, bukan
-  hanya bercak yang lebih terpisah.
-- Selisih rerata (dI) bercak ringan turun 8,5% (62,26 -> 56,94) akibat median
-  kernel 5.
-- Uji bercak palsu hanya memakai 4 citra sehat per kondisi, dan ambang titik
-  terang (selisih 30, luas >= 5 piksel) dipilih sendiri.
-- Parameter dan batas kelas (0,1% dan 2,0%) dipilih pada data yang sama dengan
-  evaluasi, sehingga akurasi cenderung optimistis.
-- Bercak pada dataset sintetis berbentuk lingkaran sempurna, sehingga aturan
-  kebulatan dan rasio aspek mungkin terlalu cocok dengan data sintetis dan
-  perlu diuji ulang pada foto bercak nyata.
-- Konversi 0,4375 mm/px hanya berlaku untuk jarak foto 200 mm.
-- Dataset sintetis, tidak dimaksudkan sebagai acuan diagnosis penyakit tanaman.
 
-## Versi
-Tag: `v0.1-praproses`, `v0.2-tepi`, `v0.3-morfologi`.
-Versi pustaka: lihat `requirements.txt`.
+- Dataset sintetis belum sepenuhnya merepresentasikan kondisi daun teh di lingkungan nyata.
+- Variasi pencahayaan dan karakteristik bercak dapat memengaruhi hasil pengolahan citra.
+- Parameter analisis bercak yang ditentukan menggunakan dataset evaluasi yang sama dapat menghasilkan akurasi yang optimistis.
+- Diperlukan pengujian lebih lanjut menggunakan citra daun teh nyata untuk mengetahui kemampuan generalisasi sistem.
+- Sistem tidak dimaksudkan sebagai acuan diagnosis penyakit tanaman.
+
+## Repository dan Versi Terakhir
+
+**Repository:**  
+https://github.com/mawarnuraprilliani01-blip/simuteh-2330511067
+
+**Tag versi terakhir:** `v0.8-cnn`
+
+**Status proyek:** Praktikum P1–P12 selesai, kecuali P8 yang merupakan Ujian Tengah Semester.
+
+## Referensi dan Bantuan
+
+- Modul dan materi praktikum Computer Vision Universitas Muhammadiyah Sukabumi.
+- Dokumentasi pustaka Python yang digunakan dalam pengembangan SIMUTEH.
+- ChatGPT sebagai bantuan penyusunan dan perapian dokumentasi README.
+
+## Penutup
+
+Repository ini merupakan dokumentasi portofolio praktikum mata kuliah Computer Vision dengan studi kasus SIMUTEH, mulai dari tahap dasar pengolahan citra hingga penerapan machine learning dan deep learning.
+
+© 2026 Mawar Nur April Liani — 2330511067
